@@ -1,7 +1,7 @@
 # LaneDiff-Synth and LaneFiLM
 
-Private first review release for Professor Yong-Gu Lee. Public release is planned
-after review. Here v1 names the review package, not a new dataset generation.
+Private first review release for Peer Review. Public release is planned
+after peer review. Here v1 names the review package, not a new dataset generation.
 
 - [Complete package and reading guide](review-v1/README.md)
 - [Actual JSON scene example for browser inspection](examples/)
