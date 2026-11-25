@@ -1,0 +1,13 @@
+{
+  "map_status": "FAILED_ORIGINAL_LOADER",
+  "model_status": "UNTESTED_MAP_FAILURE",
+  "optimizer_steps": 0,
+  "checkpoint_loaded": false,
+  "training_jobs": 0,
+  "gpu_api_calls": 0,
+  "torch_version": "2.5.1+cpu",
+  "numpy_version": "1.26.4",
+  "scene_id": "v43_train_000000",
+  "error": "ModuleNotFoundError(\"No module named 'core'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1/tools/smoke_scene.py\", line 28, in smoke\n    spec=importlib.util.spec_from_file_location('_review_spatial_loader',path);module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module;spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 850, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 228, in _call_with_frames_removed\n  File \"/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1/lanefilm/core/datasets/multilane_json_dataset.py\", line 40, in <module>\n    from core.datasets.raster_schema import RASTER_SCHEMA_V43\nModuleNotFoundError: No module named 'core'\n"
+}

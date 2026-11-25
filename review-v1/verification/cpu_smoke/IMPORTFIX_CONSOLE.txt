@@ -1,0 +1,33 @@
+{
+  "map_status": "PASS_ORIGINAL_LOADER_REAL_SCENE",
+  "model_status": "PASS_RANDOM_WEIGHT_CPU_SHAPE_ONLY",
+  "optimizer_steps": 0,
+  "checkpoint_loaded": false,
+  "training_jobs": 0,
+  "gpu_api_calls": 0,
+  "torch_version": "2.5.1+cpu",
+  "numpy_version": "1.26.4",
+  "scene_id": "v43_train_000000",
+  "map_shape": [
+    13,
+    96,
+    96
+  ],
+  "reference_shape": [
+    48,
+    2
+  ],
+  "loader_class": "MultiLaneJsonDataset",
+  "bounds_source": "Previously audited current-source bounds; exact summary+manifest hashes matched",
+  "cache_used": false,
+  "output_shape": [
+    1,
+    48,
+    2
+  ],
+  "parameters": 77766482,
+  "down_stages": 3,
+  "up_stages": 2,
+  "historical_constructor_certified": false
+}
+
