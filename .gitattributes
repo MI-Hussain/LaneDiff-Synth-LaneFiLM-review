@@ -1,0 +1,2 @@
+* -text
+review-v1/data/** filter=lfs diff=lfs merge=lfs -text

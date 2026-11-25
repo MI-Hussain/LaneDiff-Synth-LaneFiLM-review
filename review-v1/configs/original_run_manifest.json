@@ -1,0 +1,81 @@
+{
+  "dataset": "/mnt/raid0/hussain/diffusion_motion/lane_diff_synth_v4_3_hard_10k_v1",
+  "dataset_identity": "7e7466de20a58862",
+  "device": "cuda",
+  "seed": 20260719,
+  "epochs": 100,
+  "batch_size": 64,
+  "num_workers": 0,
+  "persistent_workers": false,
+  "dataloader_multiprocessing_context": null,
+  "per_gpu_batch_size": 64,
+  "world_size": 1,
+  "effective_global_batch_size": 64,
+  "ddp_find_unused_parameters": false,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0,
+  "warmup_steps": 500,
+  "use_ema": false,
+  "save_every_epoch": false,
+  "representation": "relative_start",
+  "conditioning_variant": "three_stream_obstacle_film",
+  "conditioning_groups": {
+    "safety": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11
+    ],
+    "route": [
+      1,
+      2,
+      9,
+      10,
+      12
+    ],
+    "geometry": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "obstacle": [
+      0,
+      11
+    ]
+  },
+  "train_indices_file": "analysis/v43_hard_10k_v1_release_audit_v2/all_train_local_indices.json",
+  "eval_indices_file": "analysis/v43_hard_10k_v1_release_audit_v2/all_eval_local_indices.json",
+  "eval_split": "eval",
+  "train_samples": 10350,
+  "eval_samples": 1080,
+  "balance_scenario": false,
+  "balance_difficulty": false,
+  "loss_config": {
+    "loss_variant": "obstacle_clearance_aux",
+    "lambda_goal": 0.5,
+    "lambda_drivable": 0.0,
+    "lambda_reconstruction": 0.0,
+    "lambda_start": 0.0,
+    "lambda_collision": 1.0,
+    "lambda_smooth": 0.05,
+    "lambda_length": 0.01,
+    "lambda_clearance": 0.2,
+    "obstacle_pyramid_kernels": [
+      3,
+      7,
+      15
+    ],
+    "obstacle_channel": 0,
+    "drivable_channel": 3
+  },
+  "best_checkpoint": "/mnt/raid0/hussain/diffusion_motion/analysis/v43_r6_b/full_10k_three_stream_clearance_l020_single_gpu_bs64_100ep_v1/best.ckpt",
+  "final_checkpoint": "/mnt/raid0/hussain/diffusion_motion/analysis/v43_r6_b/full_10k_three_stream_clearance_l020_single_gpu_bs64_100ep_v1/final.ckpt",
+  "training_log": "/mnt/raid0/hussain/diffusion_motion/analysis/v43_r6_b/full_10k_three_stream_clearance_l020_single_gpu_bs64_100ep_v1/training_log.csv"
+}

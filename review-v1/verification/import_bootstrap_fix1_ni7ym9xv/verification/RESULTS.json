@@ -1,0 +1,64 @@
+{
+  "archive_crc": "PASS",
+  "fresh_extracted_payloads": {
+    "status": "PASS_ALL_PAYLOAD_HASHES_AND_SPLIT_IDENTITIES",
+    "payload_files": 11509,
+    "scene_counts": {
+      "train": 10350,
+      "eval": 1080
+    },
+    "unique_scene_ids": 11430
+  },
+  "real_scene_preview": {
+    "status": "PASS_REAL_SCENE_JSON_AND_REFERENCE_READ",
+    "scene_id": "v43_train_000000",
+    "scene_file": "data/dataset/train/v43_train_000000.json",
+    "reference_points_stored": 48,
+    "lanes": 3,
+    "preview": "scene.html"
+  },
+  "cpu_smoke": {
+    "map_status": "FAILED_ORIGINAL_LOADER",
+    "model_status": "UNTESTED_MAP_FAILURE",
+    "optimizer_steps": 0,
+    "checkpoint_loaded": false,
+    "training_jobs": 0,
+    "gpu_api_calls": 0,
+    "torch_version": "2.5.1+cpu",
+    "numpy_version": "1.26.4",
+    "scene_id": "v43_train_000000",
+    "error": "ModuleNotFoundError(\"No module named 'core'\")",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1/tools/smoke_scene.py\", line 28, in smoke\n    spec=importlib.util.spec_from_file_location('_review_spatial_loader',path);module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module;spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 850, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 228, in _call_with_frames_removed\n  File \"/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1/lanefilm/core/datasets/multilane_json_dataset.py\", line 40, in <module>\n    from core.datasets.raster_schema import RASTER_SCHEMA_V43\nModuleNotFoundError: No module named 'core'\n"
+  },
+  "commands_executed": [
+    [
+      "/home/glad/miniconda3/envs/lanefilm_geometry_cpu_20261118/bin/python",
+      "-B",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1/tools/verify_release.py",
+      "--root",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1"
+    ],
+    [
+      "/home/glad/miniconda3/envs/lanefilm_geometry_cpu_20261118/bin/python",
+      "-B",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1/tools/open_scene.py",
+      "--root",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1",
+      "--out",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/preview"
+    ],
+    [
+      "/home/glad/miniconda3/envs/lanefilm_geometry_cpu_20261118/bin/python",
+      "-B",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1/tools/smoke_scene.py",
+      "--root",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1",
+      "--out",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/cpu_smoke"
+    ]
+  ],
+  "source_code_unchanged_by_packager": true,
+  "training_jobs": 0,
+  "optimizer_steps": 0,
+  "native_evaluation_accessed": false
+}

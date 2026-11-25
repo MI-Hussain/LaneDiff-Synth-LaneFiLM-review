@@ -1,0 +1,91 @@
+{
+  "horizon": 48,
+  "map_resolution": 96,
+  "map_channels": 13,
+  "representation": "relative_start",
+  "margin_m": 8.0,
+  "bounds_source": "Previously audited current-source bounds; exact summary+manifest hashes matched",
+  "bounds": [
+    [
+      -12.330513000488281,
+      -66.88532257080078
+    ],
+    [
+      132.10653686523438,
+      66.89347839355469
+    ]
+  ],
+  "model_bounds": [
+    [
+      -8.0,
+      -61.375431060791016
+    ],
+    [
+      133.46884155273438,
+      64.96400451660156
+    ]
+  ],
+  "model": {
+    "input_dim": 2,
+    "global_cond_dim": 128,
+    "diffusion_step_embed_dim": 256,
+    "down_dims": [
+      256,
+      512,
+      1024
+    ],
+    "kernel_size": 5,
+    "n_groups": 8,
+    "is_cnn": true,
+    "conditioning_variant": "three_stream_obstacle_film",
+    "conditioning_groups": {
+      "safety": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11
+      ],
+      "route": [
+        1,
+        2,
+        9,
+        10,
+        12
+      ],
+      "geometry": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "obstacle": [
+        0,
+        11
+      ]
+    },
+    "network_config": {
+      "cnn_config": {
+        "image_size": 96,
+        "in_channels": 13,
+        "output_dim": 128
+      },
+      "obstacle_pyramid_kernels": [
+        3,
+        7,
+        15
+      ],
+      "obstacle_film_locations": [
+        "mid",
+        "up"
+      ]
+    }
+  },
+  "constructor_status": "Review reconstruction values; n_groups=8 is explicit and not historically certified",
+  "checkpoint_included": false
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "role": "generator",
+    "relative_path": "scripts/generate_lanediff_synth_v4_3_hard.py",
+    "working_tree_exists": true,
+    "working_tree_version_signature_matches": false,
+    "git_versions_examined": 1,
+    "candidates": [
+      {
+        "payload": "generator/candidate_01/scripts/generate_lanediff_synth_v4_3_hard.py",
+        "sha256": "3b4c97c0d2b55e334901134564c67d98143b6064360235c2dd3c31fa9b763937",
+        "origin": "scripts/generate_lanediff_synth_v4_3_hard.py",
+        "git_commit": "be0452d2d2381177a3c32fabff6953ad0781531c",
+        "status": "Version-signature-compatible recovered source; exact producer/run binding unestablished"
+      }
+    ],
+    "exact_historical_binding_established": false,
+    "recovery_status": "RECOVERED_CANDIDATE"
+  },
+  {
+    "role": "trainer",
+    "relative_path": "train/train_v43_pilot_r5.py",
+    "working_tree_exists": true,
+    "working_tree_version_signature_matches": false,
+    "git_versions_examined": 2,
+    "candidates": [
+      {
+        "payload": "lanefilm/recovered_entries/candidate_01/train/train_v43_pilot_r5.py",
+        "sha256": "10544397538d907546edf66212e6fed7ffd00510be9ab82a67c6edccf16b8e99",
+        "origin": "train/train_v43_pilot_r5.py",
+        "git_commit": "be0452d2d2381177a3c32fabff6953ad0781531c",
+        "status": "Version-signature-compatible recovered source; exact producer/run binding unestablished"
+      },
+      {
+        "payload": "lanefilm/recovered_entries/candidate_02/train/train_v43_pilot_r5.py",
+        "sha256": "fce6f6643cc7a687b93fd7aaf2118b5f9b65d06697ff751ccc36339fcc56e849",
+        "origin": "train/train_v43_pilot_r5.py",
+        "git_commit": "ce08bcb0978f7ad2921d0b1db3be163c912e9a3d",
+        "status": "Version-signature-compatible recovered source; exact producer/run binding unestablished"
+      }
+    ],
+    "exact_historical_binding_established": false,
+    "recovery_status": "AMBIGUOUS_CANDIDATES"
+  }
+]

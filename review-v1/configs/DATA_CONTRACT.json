@@ -1,0 +1,37 @@
+{
+  "dataset_name": "LaneDiff-Synth-v4.3-hard-pilot",
+  "dataset_path_recorded": "/mnt/raid0/hussain/diffusion_motion/lane_diff_synth_v4_3_hard_10k_v1",
+  "dataset_path_used": "/mnt/raid0/hussain/diffusion_motion/lane_diff_synth_v4_3_hard_10k_v1",
+  "location_status": "Located from run_manifest.json dataset field",
+  "scene_counts": {
+    "train": 10350,
+    "eval": 1080
+  },
+  "current_metadata_identity": "fca118edaeeabe3a",
+  "historical_recorded_identity": "7e7466de20a58862",
+  "historical_identity_matches_current": false,
+  "historical_provenance_certified": false,
+  "original_split_lists": [
+    {
+      "key": "train_indices_file",
+      "file": "data/splits/original/train_indices_file/all_train_local_indices.json",
+      "split": "train",
+      "validated_indices": true,
+      "index_count": 10350
+    },
+    {
+      "key": "eval_indices_file",
+      "file": "data/splits/original/eval_indices_file/all_eval_local_indices.json",
+      "split": "eval",
+      "validated_indices": true,
+      "index_count": 1080
+    }
+  ],
+  "horizon": 48,
+  "map_shape": [
+    13,
+    96,
+    96
+  ],
+  "v1_names_review_package": true
+}

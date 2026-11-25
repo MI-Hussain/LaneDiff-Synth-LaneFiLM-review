@@ -1,0 +1,98 @@
+{
+  "archive_crc": "PASS",
+  "real_scene_preview": {
+    "status": "PASS_REAL_SCENE_JSON_AND_REFERENCE_READ",
+    "scene_id": "v43_train_000000",
+    "scene_file": "data/dataset/train/v43_train_000000.json",
+    "reference_points_stored": 48,
+    "lanes": 3,
+    "preview": "scene.html"
+  },
+  "cpu_smoke": {
+    "map_status": "PASS_ORIGINAL_LOADER_REAL_SCENE",
+    "model_status": "PASS_RANDOM_WEIGHT_CPU_SHAPE_ONLY",
+    "optimizer_steps": 0,
+    "checkpoint_loaded": false,
+    "training_jobs": 0,
+    "gpu_api_calls": 0,
+    "torch_version": "2.5.1+cpu",
+    "numpy_version": "1.26.4",
+    "scene_id": "v43_train_000000",
+    "map_shape": [
+      13,
+      96,
+      96
+    ],
+    "reference_shape": [
+      48,
+      2
+    ],
+    "loader_class": "MultiLaneJsonDataset",
+    "bounds_source": "Previously audited current-source bounds; exact summary+manifest hashes matched",
+    "cache_used": false,
+    "output_shape": [
+      1,
+      48,
+      2
+    ],
+    "parameters": 77766482,
+    "down_stages": 3,
+    "up_stages": 2,
+    "historical_constructor_certified": false
+  },
+  "commands_executed": [
+    [
+      "/home/glad/miniconda3/envs/lanefilm_geometry_cpu_20261118/bin/python",
+      "-B",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1/tools/verify_release.py",
+      "--root",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1"
+    ],
+    [
+      "/home/glad/miniconda3/envs/lanefilm_geometry_cpu_20261118/bin/python",
+      "-B",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1/tools/open_scene.py",
+      "--root",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1",
+      "--out",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/preview"
+    ],
+    [
+      "/home/glad/miniconda3/envs/lanefilm_geometry_cpu_20261118/bin/python",
+      "-B",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1/tools/smoke_scene.py",
+      "--root",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/fresh_extract_t809t00_/LaneDiff-Synth_LaneFiLM_v1",
+      "--out",
+      "/home/glad/Downloads/LaneDiff_review_v1_kxoh4sbc/cpu_smoke"
+    ]
+  ],
+  "source_code_unchanged_by_packager": true,
+  "training_jobs": 0,
+  "optimizer_steps": 0,
+  "native_evaluation_accessed": false,
+  "original_archive_payload_verification": {
+    "status": "PASS_ALL_PAYLOAD_HASHES_AND_SPLIT_IDENTITIES",
+    "payload_files": 11509,
+    "scene_counts": {
+      "train": 10350,
+      "eval": 1080
+    },
+    "unique_scene_ids": 11430
+  },
+  "import_bootstrap_fix": {
+    "date_kst": "2026-11-25",
+    "previous_records": "verification/import_bootstrap_fix1_ni7ym9xv",
+    "command_executed": [
+      "/home/glad/miniconda3/envs/lanefilm_geometry_cpu_20261118/bin/python",
+      "-B",
+      "/home/glad/lanediff-github-Od5VxO/review-v1/tools/smoke_scene.py",
+      "--root",
+      "/home/glad/lanediff-github-Od5VxO/review-v1",
+      "--out",
+      "/home/glad/lanediff-github-Od5VxO/lanediff_importfix_check_yzo15sz3/cpu_smoke"
+    ],
+    "extracted_working_copy_check": true,
+    "scope": "Corrected review helper; original archive, dataset and original LaneFiLM source files preserved"
+  }
+}

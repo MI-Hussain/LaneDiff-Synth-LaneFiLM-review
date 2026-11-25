@@ -1,0 +1,14 @@
+{
+  "python": "3.9.25 (main, Nov  3 2025, 22:33:05) \n[GCC 11.2.0]",
+  "packages": {
+    "numpy": "1.26.4",
+    "torch": "2.5.1+cpu",
+    "einops": "0.8.0",
+    "diffusers": null,
+    "PyYAML": null,
+    "matplotlib": "3.8.4",
+    "scipy": "1.13.1"
+  },
+  "environment_modified": false,
+  "automatic_installation": false
+}

@@ -1,0 +1,14 @@
+{
+  "status": "IMPORT_BOOTSTRAP_REPAIRED",
+  "helper_sha256": "e18c8d043125778eee7a96169bae41615f1409b1838508c98d030110662df5cf",
+  "previous_records": "verification/import_bootstrap_fix1_ni7ym9xv",
+  "map_status": "PASS_ORIGINAL_LOADER_REAL_SCENE",
+  "model_status": "PASS_RANDOM_WEIGHT_CPU_SHAPE_ONLY",
+  "training_jobs": 0,
+  "optimizer_steps": 0,
+  "gpu_api_calls": 0,
+  "historical_constructor_certified": false,
+  "original_archive_modified": false,
+  "original_model_source_modified": false,
+  "dataset_modified": false
+}

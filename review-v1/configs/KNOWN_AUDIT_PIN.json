@@ -1,0 +1,22 @@
+{
+  "dataset_name": "lane_diff_synth_v4_3_hard_10k_v1",
+  "summary_sha256": "6bd73f7ac036d501f7004de656ac8d26bf5bd6c500898ae8f59f40b449e34147",
+  "manifest_sha256": "0cf8374cd463628d4229db0cf6afae3f213ace00d64a2b0602cd42d4ddfb0462",
+  "bounds_min": [
+    -12.330513000488281,
+    -66.88532257080078
+  ],
+  "bounds_max": [
+    132.10653686523438,
+    66.89347839355469
+  ],
+  "model_bounds_min": [
+    -8.0,
+    -61.375431060791016
+  ],
+  "model_bounds_max": [
+    133.46884155273438,
+    64.96400451660156
+  ],
+  "source": "18-20 November 2026 current-source audit receipts; not historical certification"
+}
