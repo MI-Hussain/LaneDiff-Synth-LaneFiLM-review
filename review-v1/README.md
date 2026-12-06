@@ -1,6 +1,6 @@
 # LaneDiff-Synth and LaneFiLM review package v1
 
-For Professor Yong-Gu Lee. This is a private first review release; v1 names this
+This is a private first review release; v1 names this
 package, not a new dataset version. Recovered spatial implementation; the exact historical headline constructor/checkpoint binding remains unresolved.
 
 ## What is included
