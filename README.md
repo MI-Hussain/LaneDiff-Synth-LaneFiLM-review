@@ -1,18 +1,77 @@
 # LaneDiff-Synth and LaneFiLM
 
-Private first review release for Peer Review. Public release is planned
-after peer review. Here v1 names the review package, not a new dataset generation.
+LaneDiff-Synth V4.3 is a synthetic driving dataset for spatial route planning. Each scene contains lane geometry, a source and target lane, a start and goal, and a stored reference path. LaneFiLM uses a 13-channel map built from the scene to condition a diffusion denoiser over 48 two-dimensional waypoints.
 
-- [Complete package and reading guide](review-v1/README.md)
-- [Actual JSON scene example for browser inspection](examples/)
-- [Verification results](review-v1/verification/RESULTS.json)
-- [Generator and trainer recovery status](review-v1/configs/SOURCE_RECOVERY.json)
-- [Documented gaps](review-v1/verification/GAPS.md)
+## Dataset contents
 
-The recovered spatial implementation reads 13 semantic fields on a 96 by 96 map
-and predicts a spatial path of 48 waypoints. The exact historical headline
-constructor/checkpoint binding remains unresolved. No unsupported checkpoint
-is included. New smoke-check outputs use random weights, not a trained planner.
+| Split | Scenes | Scenes per class | Scenes per class and construction level |
+| --- | ---: | ---: | ---: |
+| Train | 10,350 | 690 | 230 |
+| Evaluation | 1,080 | 72 | 24 |
+| Total | 11,430 | 762 | 254 |
+
+The 15 scenario classes cover lane following, curved obstacle avoidance, lane changes around static or dynamic obstacles, merges, splits, lane drops, cross and T intersections, Y-junction branches, and pedestrian crosswalks. Each class has easy, medium, and hard construction levels. The archived metadata records seed `20260719` for training and `21260722` for evaluation.
+
+Scene JSONs preserve lane centerlines and boundaries, lane IDs and connectivity, and applicable actor and zone annotations. `full_expert_polyline` stores the full reference geometry. `expert_trajectory` and `expert_traj` store the 48-point spatial reference. Coordinates are in scene-frame metres. The recovered model uses these waypoints as a spatial path without a physical time grid.
+
+[Dataset summary](review-v1/data/dataset/meta/dataset_summary.json) · [Training split](review-v1/data/splits/train.jsonl) · [Evaluation split](review-v1/data/splits/eval.jsonl)
+
+## How the dataset was constructed
+
+The recovered V4.3 generator documents the following construction pipeline.
+
+1. **Create the road layout.** Scenario-specific routines build parametric lane centerlines, offset lane boundaries, and connectors for maneuvers such as merges, turns, and splits.
+2. **Set the route and scene context.** The scenario routine selects the source and target lanes, constructs the connecting reference, and places any actors or trigger and conflict zones required by the scenario.
+3. **Assign the construction level.** The generator computes difficulty from scenario-dependent quantities such as curvature, transition length, branch angle, or clearance. It resamples candidates until the computed level matches the requested level. Depending on the scenario, a primary demand factor can set the level directly.
+4. **Write the scene and split records.** The generator resamples the reference to 48 points at equal arc-length intervals, retains the full polyline, checks for exact duplicates, and records scene IDs, levels and file hashes in the manifest.
+
+The archived scene files define the dataset in this repository. The V4.3-compatible generator was recovered from source history. Its exact binding to the original generation run remains unresolved. The working-tree generator under `generator/current/` implements Spatial V4.4 despite its filename.
+
+[Generation trace](review-v1/generator/GENERATION_TRACE.md) · [Recovered V4.3 generator](review-v1/generator/candidate_01/scripts/generate_lanediff_synth_v4_3_hard.py) · [Source provenance](review-v1/configs/SOURCE_RECOVERY.json)
+
+## Source code
+
+| Path | Contents |
+| --- | --- |
+| [`review-v1/data/dataset/`](review-v1/data/dataset/) | Original scene JSONs, embedded reference paths, and dataset metadata. |
+| [`review-v1/generator/`](review-v1/generator/) | Recovered V4.3 generation code, later generator source, and construction trace. |
+| [`review-v1/lanefilm/`](review-v1/lanefilm/) | Dataset loader, raster schema, conditional U-Net, and diffusion, training, and evaluation source. |
+| [`review-v1/configs/`](review-v1/configs/) | Recorded run configuration, dependency versions, and data/source provenance. |
+| [`review-v1/tools/`](review-v1/tools/) | Scene visualization, CPU smoke test, and integrity verification. |
+| [`review-v1/MANIFEST.csv`](review-v1/MANIFEST.csv) | Payload paths, byte sizes, and SHA-256 hashes. |
+
+`MultiLaneJsonDataset` converts scene JSON to a `(13, 96, 96)` semantic raster and a separate `(48, 2)` reference path. The recovered `ConditionalUnet1D` encodes route, geometry, and obstacle context and uses feature-wise modulation to predict noise for a noisy waypoint sequence. The recorded CPU smoke test uses randomly initialized weights. Exact historical constructor and checkpoint provenance remains unresolved.
+
+[Loader and model reading order](review-v1/lanefilm/READING_TRACE.md) · [Raster channel schema](review-v1/lanefilm/core/datasets/raster_schema.py) · [Verification scope](review-v1/verification/GAPS.md)
+
+## Get started
+
+With Git, Git LFS, and Python installed, clone the repository and materialize the scene files before running the package checks.
+
+```bash
+git clone https://github.com/MI-Hussain/LaneDiff-Synth-LaneFiLM-review.git
+cd LaneDiff-Synth-LaneFiLM-review
+git lfs pull
+python -B review-v1/tools/verify_release.py --root review-v1
+python -B review-v1/tools/open_scene.py --root review-v1 \
+  --scene v43_eval_010430 --out scene_preview
+```
+
+Open `scene_preview/scene.html` to inspect the source lane geometry and stored path. To run the optional CPU loader and untrained denoiser check, use the recorded dependencies.
+
+```bash
+python -B review-v1/tools/smoke_scene.py --root review-v1 --out cpu_smoke
+```
+
+To exercise the recovered V4.3 generator with NumPy installed, generate a separate example split in a fresh directory. This command produces 45 training and 45 evaluation scenes, with one scene per class and level in each split.
+
+```bash
+python review-v1/generator/candidate_01/scripts/generate_lanediff_synth_v4_3_hard.py \
+  --out-dir generated-v43-example --train-per-scenario 3 --eval-per-scenario 3 \
+  --seed 20260719
+```
+
+[Package commands and file layout](review-v1/README.md) · [Recorded dependencies](review-v1/configs/DEPENDENCIES.json)
 
 ## Start with one scene
 
@@ -20,7 +79,7 @@ A fixed obstacle lies on the route in this V4.3 example. The left panel shows th
 
 ![Original lane vectors and stored reference beside the sampled actor footprint and centerline proximity for v43_eval_010430](docs/raster-audit/figures/scene-to-raster.png)
 
-[See all 13 channels, initial checks and detailed methodology](docs/raster-audit/README.md)
+[Browse a scene JSON](examples/) · [See all 13 channels and the rasterization methodology](docs/raster-audit/README.md)
 
 ## Initial verification results
 
@@ -39,7 +98,7 @@ The recovered V4.3 translator writes a float32 tensor of shape `(13, 96, 96)`. T
 
 ### What the centerline channel preserves
 
-Channel 04 stores proximity to the nearest retained centerline **vertex**, using a Gaussian with σ = 0.8 m. In the controlled example from the December 4 report, a 0.10 m binary stripe falls between grid rows. While the binary tests return 0 at both marked nodes, channel 04 returns **0.678879** at each. That value represents proximity. The stripe width and the proximity response are measured separately.
+Channel 04 stores proximity to the nearest retained centerline **vertex**, using a Gaussian with σ = 0.8 m. In the controlled example below, a 0.10 m binary stripe falls between grid rows. While the binary tests return 0 at both marked nodes, channel 04 returns **0.678879** at each. That value represents proximity. The stripe width and the proximity response are measured separately.
 
 ![Two neighboring grid nodes return zero in the binary stripe test and 0.679 in the recovered centerline field](docs/raster-audit/figures/between-grid-rows.png)
 
@@ -76,8 +135,4 @@ done
 
 All three replays reproduced the saved map and reference arrays with a **maximum absolute difference of 0** in the checked CPU environment. The replay writes a `(13, 96, 96)` raster and a separate `(48, 2)` reference path. The reference is the stored path, and the replay uses no model checkpoint.
 
-For the inputs, figures and detailed measurements, see `LaneFiLM_Vector_To_Grid_Advisor_Report.pdf` dated December 4, 2026, and `evidence/FIDELITY_SUMMARY.csv`, `evidence/FROZEN_FIDELITY_PROTOCOL.json` and `evidence/branch_gate_profile.csv` in the offline archive.
-
-The complete dataset uses Git LFS. After cloning, run `git lfs pull`, enter
-`review-v1`, then follow its README. The browser example is for inspection;
-use the complete package for relative assets and executable checks.
+The offline archive contains the measurement inputs and protocol in `evidence/FIDELITY_SUMMARY.csv`, `evidence/FROZEN_FIDELITY_PROTOCOL.json` and `evidence/branch_gate_profile.csv`. The repository also includes the [raster audit and channel atlas](docs/raster-audit/README.md).
